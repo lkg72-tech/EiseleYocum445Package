@@ -1,0 +1,30 @@
+---
+title: "Weather_Phenomena"
+output: pdf_document
+---
+```{r, necessary libraries}
+library(tidyverse)
+library(lubridate)
+library(ggplot2)
+```
+
+```{r, simple graphic, temperature}
+
+ggplot(data=Flagstaff_Weather, aes(x=date, y=tmax)) +
+  geom_line(color = 'red4' ) +
+   geom_line(aes(y=tmin), color = 'lightblue') +
+  labs(title="Temperature Over Time in Flagstaff",
+       x="Date",
+       y="Temperature (°F)") 
+```
+
+```{r, simple graphic, snow and precipitation}
+ggplot(data=Flagstaff_Weather, aes(x=date)) +
+  geom_line(aes(y=snow), color = 'lightgray') +
+  geom_line(aes(y=precip_in), color = 'lightblue') +
+  labs(title="Precipitation and Snowfall Over Time in Flagstaff",
+       x="Date",
+       y="Precipitation (inches)") +
+  theme_minimal()
+```
+
